@@ -8,4 +8,4 @@ DANNCE requires that a core set of parameters be specified explicitly in the DAN
 
 **epochs**. *int*. This is the number of times your full dataset will be looped over during training. You should need fewer epochs as you increase the number of images in your training dataset. With a sufficient number of validation examples during training...
 
-**net**. *str*. This is the name of the network architecture you will be using. All available networks are in `nets.py`. Typically, you'll just want to use `net: finetune_AVG` or `net: finetune_MAX`, depending on
+**net_type**. *string*. Possible values: `AVG` or `MAX`. This parameter toggles between two different versions of DANNCE. The `AVG` version can achieve better accuracy, but is sometimes harder to train. Nonetheless, you should start with `AVG`. `net_type: AVG` must be paired with weights from a pretrained `AVG` model when finetuning, and `net_type: MAX` must be paired with weights from a pretrained `MAX` model when finetuning. DANNCE will use weights in the folder specified in `dannce_finetune_weights`.
