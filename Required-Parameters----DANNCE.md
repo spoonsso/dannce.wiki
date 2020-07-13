@@ -4,4 +4,8 @@ DANNCE requires that a core set of parameters be specified explicitly in the DAN
 
 **new_n_channels_out**. *int*. This is the number of landmarks you are tracking in your dataset. For instance, if your skeleton contains 22 points, then set `new_n_channels_out: 22`.
 
-**batch_size**. *int*. This is the number of timepoints that will be included in a batch of samples during training and prediction. This value is constrained by the amount of GPU memory you can access. For prediction, increasing `batch_size` may increase prediction speed. For training, `batch_size` can be modified as a hyperparameter. The effect of batch size on training is an open area of research in deep learning, although there is agreement that the optimal batch size is problem- and data-specific, thus batch size is often included in hyperparameter optmizations. 
+**batch_size**. *int*. This is the number of timepoints that will be included in a batch of samples during training and prediction. This value is constrained by the amount of GPU memory you can access. For prediction, increasing `batch_size` may increase prediction speed. For training, `batch_size` can be modified as a hyperparameter. The effect of batch size on training is an open area of research in deep learning, although there is agreement that the optimal batch size is problem- and data-specific. We typically use `batch_size: 4`.
+
+**epochs**. *int*. This is the number of times your full dataset will be looped over during training. You should need fewer epochs as you increase the number of images in your training dataset. With a sufficient number of validation examples during training...
+
+**net**. *str*. This is the name of the network architecture you will be using. All available networks are in `nets.py`. Typically, you'll just want to use `net: finetune_AVG` or `net: finetune_MAX`, depending on
