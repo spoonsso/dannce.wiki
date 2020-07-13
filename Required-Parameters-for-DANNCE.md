@@ -6,6 +6,15 @@ DANNCE requires that a core set of parameters be specified explicitly in the DAN
 
 **batch_size**. *int*. This is the number of timepoints that will be included in a batch of samples during training and prediction. This value is constrained by the amount of GPU memory you can access. For prediction, increasing `batch_size` may increase prediction speed. For training, `batch_size` can be modified as a hyperparameter. The effect of batch size on training is an open area of research in deep learning, although there is agreement that the optimal batch size is problem- and data-specific. We typically use `batch_size: 4`.
 
-**epochs**. *int*. This is the number of times your full dataset will be looped over during training. You should need fewer epochs as you increase the number of images in your training dataset. With a sufficient number of validation examples during training...
+**epochs**. *int*. This is the number of times your full dataset will be looped over during training. You should need fewer epochs as you increase the number of images in your training dataset. With ~100 timepoints in the training set, 500-1000 epochs is
+
+**train_mode**. *string*. Possible values: `finetune`, `new`, or `continued`. This sets the training mode.
+`finetune` is used to train with your labels starting from pretrained weights
+`new` initializes a new network from scratch and likely requires thousands of labeled frames
+`continued` is used if you want to train a model for more epochs after an initial training session. It saves the weights and optimizer state of the network so it picks up right where it left off.
 
 **net_type**. *string*. Possible values: `AVG` or `MAX`. This parameter toggles between two different versions of DANNCE. The `AVG` version can achieve better accuracy, but is sometimes harder to train. Nonetheless, you should start with `AVG`. `net_type: AVG` must be paired with weights from a pretrained `AVG` model when finetuning, and `net_type: MAX` must be paired with weights from a pretrained `MAX` model when finetuning. DANNCE will use weights in the folder specified in `dannce_finetune_weights`.
+
+**vol size**. *int*. The length (in mm) of one size of the 3D cube whose center is the animal's 3D position.
+
+**num_validation_per_ecp**. *int*
