@@ -15,6 +15,10 @@ DANNCE requires that a core set of parameters be specified explicitly in the DAN
 
 **net_type**. *string*. Possible values: `AVG` or `MAX`. This parameter toggles between two different versions of DANNCE. The `AVG` version can achieve better accuracy, but is sometimes harder to train. Nonetheless, you should start with `AVG`. `net_type: AVG` must be paired with weights from a pretrained `AVG` model when finetuning, and `net_type: MAX` must be paired with weights from a pretrained `MAX` model when finetuning. DANNCE will use weights in the folder specified in `dannce_finetune_weights`.
 
-**vol size**. *int*. The length (in mm) of one size of the 3D cube whose center is the animal's 3D position.
+**vol_size**. *int*. The length (in mm) of one size of the 3D cube whose center is the animal's 3D position. This should be big enough to fit the entire animal, with a little wiggle room to accommodate noise in the 3D COM.
+
+**max_num_samples**. *int*. During prediction, this sets the total number of time points evaluated.
+
+**dannce_finetune_weights**. *sring*. If finetuning, this must be the path to the directory containing the pretrained weights file.
 
 **num_validation_per_ecp**. *int*
