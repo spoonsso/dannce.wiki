@@ -1,1 +1,1 @@
-h
+DANNCE has other, optional parameters that can be put in the DANNCE base config (see `configs/dannce_mouse_config.yaml`) OR the project-specific `io.yaml` (see, e.g., `demo/markerless_mouse_1/io.yaml`). Put these 
