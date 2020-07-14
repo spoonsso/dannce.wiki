@@ -8,7 +8,7 @@ DANNCE has other, optional parameters that can be put in the DANNCE base config 
 ### Training Parameters
 **loss**. *string*. This is the loss function used for training. This can either be the name of a loss function inside `dannce/engine/losses.py`, or the name of a keras loss function. In most cases, you'll just use `mask_nan_keep_loss`, which is just a mean squared error loss that ignores missing labels in a sample. *(Defaukt: `mask_nan_keep_loss`)*
 
-**sigma**. *int*. When using the MAX network, this value sets the size of the spherical Gaussians (in mm) used as training targets for each landmark. This should scale with the size of your species (and volume size), and should roughly match the deviation of your labeled landmarks from the true anatomical position of the landmark.
+**sigma**. *int*. When using the MAX network, this value sets the size of the spherical Gaussians (in mm) used as training targets for each landmark. This should scale with the size of your species (and volume size), and should roughly match the deviation of your labeled landmark positions from the true anatomical position of the landmark.
 
 ### Prediction Parameters
 **start_batch**. *int*. Batch ID you want to start predicting from in `dannce-predict`. Useful for parallelizing prediction over multiple GPUs.
