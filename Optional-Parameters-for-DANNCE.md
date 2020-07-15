@@ -13,7 +13,7 @@ Shared Parameters, Used for Both Training and Prediction
 
 >:bulb: Nearest neighbor interpolation is faster, but bilinear interpolation can in principle be more accurate. In the DANNCE paper, we used `nearest` for our analyses. Note that it is best to use the same interpolation method for both training and prediction.
 
-**depth**. *boolean*. Either `True` or `False`. If `True`, the depth of each voxel in the 3D volume, relative to the image, is appended as a fourth channel.
+**depth**. *boolean*. Either `True` or `False`. If `True`, the depth of each voxel in the 3D volume, relative to the image, is appended as a fourth channel. *(Default: `False`)*
 
 >:bulb: In principle, depth information should help DANNCE's understanding of 3D space, but we have not tested this option extensively outside of a monocular view paradigm, where depth information becomes critical for resolving depth ambiguities. Note that is *not* depth from a depth camera, rather voxel depth information freely available when using projective geometry. One worry is that depth features may encourage overfitting to specific view configurations or positions in the arena.
  
@@ -37,9 +37,14 @@ Training Parameters
 
 >:bulb: After training on a large database, early layers in a CNN have learned to capture features universal to all images (such as edges) and thus do not need to be finetuned for another domain. The rule of thumb is that the more data you are using for finetuning, the more layers you should unlock. However, in our experiments we find that locking just the first convolutional layer works well, even when finetuning with just 50 samples. 
 
+**rotate**. *boolean*. Either `True` of `False`. When `True`, image volumes are rotated randomly during training as a form of image augmentation. *(Default: `True`)*
+
+>:bulb: We leave this set to `True` for all of our analyses, including training over Rat 7M.
 
 ***
 
 Prediction Parameters
 ---
 **start_batch**. *int*. Batch ID you want to start predicting from in `dannce-predict`. Useful for parallelizing prediction over multiple GPUs.
+
+**predict_model**. *string*. Eithe
