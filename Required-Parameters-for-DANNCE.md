@@ -1,5 +1,6 @@
 DANNCE requires that a core set of parameters be specified explicitly in the DANNCE base config (see `./configs/dannce_mouse_config.yaml` for an example).
 
+-----
 **io_config**. *string*. This is the path, relative to where you are calling `dannce-train` or `dannce-predict`, to the project-specific `io.yaml` file that defines paths to required files, such as output directories and labeled data. 
 > :bulb: In most cases you will be launching `dannce-train` or `dannce-predict` from within a project directory that contains an `io.yaml` file, so simply leaving this as `io_config: io.yaml` will point DANNCE to the correct file every time.
 
