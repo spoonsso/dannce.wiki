@@ -45,6 +45,10 @@ Training Parameters
 
 Prediction Parameters
 ---
-**start_batch**. *int*. Batch ID you want to start predicting from in `dannce-predict`. Useful for parallelizing prediction over multiple GPUs.
+**start_batch**. *int*. Batch ID you want to start predicting from in `dannce-predict`. Useful for parallelizing prediction over multiple GPUs. *(Default: `0`)*
 
-**predict_model**. *string*. Eithe
+**predict_model**. *string*. The backend used for 3D volume generation during prediction. *(Default: `torch`)*
+
+>- `torch` uses PyTorch (**fastest**).
+>- `tf` uses TensorFlow (use if you do not have PyTorch installed for some reason).
+>- `numpy` does not use the GPU for volume generation (**slowest**). This is a backup method for when there are OOM issues on a GPU. 
