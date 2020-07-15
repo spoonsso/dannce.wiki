@@ -2,19 +2,34 @@ DANNCE has other, optional parameters that can be put in the DANNCE base config 
 
 ***
 
-### Shared Parameters
+Shared Parameters, Used for Both Training and Prediction
+---
+
 **verbose**. *int*. Either `1` or `0`. When set to `1`, tensorflow will print out training and prediction progress. When set to `0`, it won't. *(Default: `0`)*
 
 **gpuID**. *string*. When using multiple GPUs, use this parameter to set which GPU will be used. If this is not set, by default tensorflow will allocate all GPUs. *(Default: `"0"`)*
 
 ***
 
-### Training Parameters
+Training Parameters
+---
 **loss**. *string*. This is the loss function used for training. *(Default: `mask_nan_keep_loss`)*
 
 >:bulb:This can either be the name of a loss function inside `dannce/engine/losses.py`, or the name of a keras loss function. In most cases, you'll just use `mask_nan_keep_loss`, which is just a mean squared error loss that ignores missing labels in a sample. 
 
-**sigma**. *int*. When using the MAX network, this value sets the size of the spherical Gaussians (in mm) used as training targets for each landmark. This should scale with the size of your species (and volume size), and should roughly match the deviation of your labeled landmark positions from the true anatomical position of the landmark.
+**sigma**. *int*. When using the MAX network, this value sets the size of the spherical Gaussians (in mm) used as training targets for each landmark. *(Default: `10`)*
 
-### Prediction Parameters
+>:bulb:This should scale with the size of your species (and volume size), and should roughly match the deviation of your labeled landmark positions from the true anatomical position of the landmark.
+
+**lr**. *float*. The learning rate used by the Adam optimizer during training. *(Default: `1e-3`)*
+
+>:bulb: The learning rate is often included in hyperparameter searches. If not performing a systematic search, you might still try a few different learning rates to see if this improves performance. We do not recommend learning rates larger than 1e-2.
+
+**n_layers_locked**. *int*. The number of layers in the pretrained model (starting from the input layer) whose weights are locked and will not update during training. *(Default: `2`)*
+
+>:bulb: After training on a large database, early layers in a CNN have learned to capture features universal to all images (such as edges) and thus do not need to be finetuned for another domain. The rule of thumb is that the more data you are using for finetuning, the more layers you should unlock. However, in our experiments we find that locking just the first convolutional layer works well, even when finetuning with just 50 samples. 
+***
+
+Prediction Parameters
+---
 **start_batch**. *int*. Batch ID you want to start predicting from in `dannce-predict`. Useful for parallelizing prediction over multiple GPUs.
