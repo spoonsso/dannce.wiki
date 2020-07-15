@@ -9,7 +9,8 @@ DANNCE requires that a core set of parameters be specified explicitly in the DAN
 **batch_size**. *int*. This is the number of timepoints that will be included in a batch of samples during training and prediction. This value is constrained by the amount of GPU memory you can access. 
 >:godmode:For prediction, increasing `batch_size` may increase prediction speed. For training, `batch_size` can be modified as a hyperparameter. The effect of batch size on training is an open area of research in deep learning, although there is agreement that the optimal batch size is problem- and data-specific. We typically use `batch_size: 4`.
 
-**epochs**. *int*. This is the number of times your full dataset will be looped over during training. You should need fewer epochs as you increase the number of images in your training dataset. With ~100 timepoints in the training set, 500-1000 epochs is
+**epochs**. *int*. This is the number of times your full dataset will be looped over during training. 
+>:godmode:You should need fewer epochs as you increase the number of images in your training dataset. With ~100 timepoints in the training set, 500-1000 epochs is probably sufficient. Inspect your training and validation loss in your tensorboard logs. When using a sufficiently large validation set, you should keep training if the validation loss has not yet plateaued. 
 
 **train_mode**. *string*. Possible values: `finetune`, `new`, or `continued`. This sets the training mode.
 `finetune` is used to train with your labels starting from pretrained weights
