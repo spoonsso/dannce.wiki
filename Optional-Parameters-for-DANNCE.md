@@ -9,6 +9,10 @@ Shared Parameters, Used for Both Training and Prediction
 
 **gpuID**. *string*. When using multiple GPUs, use this parameter to set which GPU will be used. If this is not set, by default tensorflow will allocate all GPUs. *(Default: `"0"`)*
 
+**interp**. *string*. Either `nearest` or `linear`. Sets the interpolation method when building 3D volumes from 2D images. *(Default: `nearest`)*
+
+>:bulb: Nearest neighbor interpolation is faster, but bilinear interpolation can in principle be more accurate. In the DANNCE paper, we used `nearest` for our analyses. Note that it is best to use the same interpolation method for both training and prediction.
+
 ***
 
 Training Parameters
@@ -28,6 +32,8 @@ Training Parameters
 **n_layers_locked**. *int*. The number of layers in the pretrained model (starting from the input layer) whose weights are locked and will not update during training. *(Default: `2`)*
 
 >:bulb: After training on a large database, early layers in a CNN have learned to capture features universal to all images (such as edges) and thus do not need to be finetuned for another domain. The rule of thumb is that the more data you are using for finetuning, the more layers you should unlock. However, in our experiments we find that locking just the first convolutional layer works well, even when finetuning with just 50 samples. 
+
+
 ***
 
 Prediction Parameters
