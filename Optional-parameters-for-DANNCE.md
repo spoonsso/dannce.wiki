@@ -50,6 +50,7 @@ Training Parameters
 >:bulb: When the first layers of the CNN are locked during finetuning, this parameter has no practical effect. However, if training from scratch (`train_mode: new`), consider `channel_combo: random` to make the network robust to different view configurations.
 ***
 
+
 Prediction Parameters
 ---
 **start_batch**. *int*. Batch ID you want to start predicting from in `dannce-predict`. Useful for parallelizing prediction over multiple GPUs. *(Default: `0`)*
