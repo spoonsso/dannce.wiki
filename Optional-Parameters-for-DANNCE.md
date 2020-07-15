@@ -13,6 +13,10 @@ Shared Parameters, Used for Both Training and Prediction
 
 >:bulb: Nearest neighbor interpolation is faster, but bilinear interpolation can in principle be more accurate. In the DANNCE paper, we used `nearest` for our analyses. Note that it is best to use the same interpolation method for both training and prediction.
 
+**depth**. *boolean*. Either `True` or `False`. If `True`, the depth of each voxel in the 3D volume, relative to the image, is appended as a fourth channel.
+
+>:bulb: In principle, depth information should help DANNCE's understanding of 3D space, but we have not tested this option extensively outside of a monocular view paradigm, where depth information becomes critical for resolving depth ambiguities. Note that is *not* depth from a depth camera, rather voxel depth information freely available when using projective geometry. One worry is that depth features may encourage overfitting to specific view configurations or positions in the arena.
+ 
 ***
 
 Training Parameters
