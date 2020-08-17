@@ -1,5 +1,17 @@
 DANNCE requires that a core set of parameters be specified explicitly in the DANNCE base config (see `./configs/dannce_mouse_config.yaml` for an example).
 
+* ### Parameters
+  * [io_config](#io_config)
+  * [new_n_channels_out](#new_n_channels_out)
+  * [batch_size](#batch_size)
+  * [epochs](#epochs)
+  * [train_mode](#train_mode)
+  * [net_type](#net_type)
+  * [num_validation_per_exp](#num_validation_per_exp)
+  * [vol_size](#vol_size)
+  * [max_num_samples](#max_num_samples)
+  * [dannce_finetune_weights](#dannce_finetine_weights)
+
 ## **io_config** 
 *string*. This is the path, relative to where you are calling `dannce-train` or `dannce-predict`, to the project-specific `io.yaml` file that defines paths to required files, such as output directories and labeled data. 
 
@@ -20,10 +32,13 @@ DANNCE requires that a core set of parameters be specified explicitly in the DAN
 ## **train_mode** 
 *string*. Possible values: `finetune`, `new`, or `continued`. This sets the training mode.
 
->- `finetune` is used to train with your labels starting from pretrained weights
->- `new` initializes a new network from scratch and likely requires thousands of labeled frames
->- `continued` is used if you want to train a model for more epochs after an initial training session. It saves the weights and optimizer state of the network so it picks up right where it left off.
+:small_blue_diamond:  `finetune` is used to train with your labels starting from pretrained weights
 
+:small_blue_diamond:  `new` initializes a new network from scratch and likely requires thousands of labeled frames
+
+:small_blue_diamond:  `continued` is used if you want to train a model for more epochs after an initial training session. It saves the weights and optimizer state of the network so it picks up right where it left off.
+
+>:bulb:Typically you will just use `finetune`. Only use `new` if you have more than 10k labeled frames. Use `continued` to restart training if it is cut short, off if you would like to continue training for additional epochs.
 
 ## **net_type** 
 *string*. Possible values: `AVG` or `MAX`. This parameter toggles between two different versions of DANNCE. 
@@ -31,7 +46,7 @@ DANNCE requires that a core set of parameters be specified explicitly in the DAN
 
 
 ## **num_validation_per_exp** 
-*int*. Number of samples (per animal) used for assessing validation metrics during training.
+*int*. Number of samples (i.e. timepoints;per animal) used for assessing validation metrics during training.
 
 >:bulb:The more validation samples you use, the more accurately you can assess the accuracy of your models during training, thus allowing you better determine at which epoch you should stop training, or which of several alternative models will track better. However, the more validation samples you use, the fewer samples you can use for the actual training. We recommend using `num_validation_per_exp: 0` unless you are using over 100 samples per animal. 
 
