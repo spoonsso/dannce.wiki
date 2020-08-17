@@ -1,1 +1,1 @@
-e
+The `io.yaml` file is placed in the root directory of each session and controls session-specific parameters and paths to required files and to output directories. 
