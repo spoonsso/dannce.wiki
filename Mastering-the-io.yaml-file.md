@@ -4,6 +4,8 @@ The `io.yaml` file is placed in the root directory of each session and controls 
 
 Minimal `io.yaml`
 --- 
+![Image](https://raw.githubusercontent.com/spoonsso/dannce/master/common/ioyaml.png?token=AAW2P4ZVI2MYHCWA37R4NZK7IQZMG)
+
 At a minimum, the `io.yaml` must contain the following:
 
 **`com_train_dir`**. The path to the directory in which COM network weights will be saved by `com-train`. If this directory does not exist, it will be created.
