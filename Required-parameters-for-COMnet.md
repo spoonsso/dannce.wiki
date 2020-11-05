@@ -5,7 +5,6 @@ If using the COMnet, there are a few key parameters that must be specified in th
   * [batch_size](#batch_size)
   * [epochs](#epochs)
   * [downfac](#downfac)
-  * [lr](#lr)
   * [num_validation_per_exp](#num_validation_per_exp)
   * [max_num_samples](#max_num_samples)
   * [com_finetune_weights](#com_finetune_weights)
@@ -30,4 +29,20 @@ If using the COMnet, there are a few key parameters that must be specified in th
 *int (even)*. This is the factor by which your images will be downsampled before getting passed through the network. 
 >:bulb: The more you downsample your images (the higher downfac), the faster training and prediction will be. Because you only need a coarse estimate of the animals position from the COMnet, downsampling doesn't typically degrade performance noticeably. We typically use `downfac`: 4.
 
-## **lr**.
+## **num_validation_per_exp** 
+*int*. Number of samples (i.e. timepoints; per animal) used for assessing validation metrics during training.
+
+>:bulb:The more validation samples you use, the more accurately you can assess the accuracy of your models during training, thus allowing you better determine at which epoch you should stop training, or which of several alternative models will track better. However, the more validation samples you use, the fewer samples you can use for the actual training. We recommend using `num_validation_per_exp: 0` unless you are using over 100 samples per animal.
+
+## **max_num_samples**
+*int*. During prediction, this sets the total number of timepoints evaluated.
+
+## **com_finetune_weights** 
+*string*. If finetuning, this must be the path to the directory containing the pretrained weights file.
+
+## **crop_height**
+**[top_pixel, bottom_pixel] (int)**. An integer array setting the bounds of the input images (at raw resolution) in terms of pixel position. See [crop_width](#crop_width)
+
+## **crop_width**
+**[left_pixel, right_pixel] (int)**. An integer array setting the bounds of the input images (at raw resolution) in terms of pixel position.
+>:bulb: The COMnet expects that the size of each image dimensions be a multiple of 32. So raw images can be cropped using these parameters if necessary. 
