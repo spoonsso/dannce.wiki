@@ -9,14 +9,21 @@ DANNCE has other, optional parameters that can be put in the DANNCE base config 
   * [medfilt_window](#medfilt_window)
   * [new_last_kernel_size](#new_last_kernel_size)
   * [n_views](#n_views)
+  * [mono](#mono)
 
 * Training parameters
   * [loss](#loss)
   * [sigma](#sigma)
   * [lr](#lr)
   * [n_layers_locked](#n_layers_locked)
-  * [rotate](#rotate)
   * [channel_combo](#channel_combo)
+  * [rotate](#rotate)
+  * [augment_continuous_rotation](#augment_continuous_rotation)
+  * [augment_rotation_val](#augment_rotation_val)
+  * [augment_hue](#augment_hue)
+  * [augment_hue_val](#augment_hue_val)
+  * [augment_brightness](#augment_brightness)
+  * [augment_bright_val](#augment_bright_val)
 
 * Prediction parameters
   * [start_sample](#start_sample)
@@ -45,6 +52,11 @@ DANNCE has other, optional parameters that can be put in the DANNCE base config 
 
 >:bulb: DANNCE requires network inputs with the same number of cameras as were used to train the network. Thus, if you are using fewer than 6 cameras and are fine-tuning a 6-camera version of DANNCE, the default behavior of `dannce-train` and `dannce-predict` is to duplicate the cameras in `*dannce.mat` to meet this requirement. If you don't want your cameras duplicated, for instance if you are fine-tuning a DANNCE network initially trained with fewer cameras, then this parameter must be set to the number of cameras you are using.
 
+## *new_last_kernel_size**.
+*list*. The kernel size in the last convolutional layer, which is re-initialized during fine-tuning. *(Default: `[3, 3, 3]`)*
+
+>:bulb: This is a tunable hyperparameter. We leave this at `[3, 3, 3]` for most analyses, although we also know that `[1, 1, 1]` works.
+
 ## **mono**.
 *boolean*. Set to `True` if using monochrome videos and a monochrome version of the DANNCE architecture.   
 
@@ -68,21 +80,42 @@ Training Parameters
 ## **n_layers_locked**. 
 *int*. The number of layers in the pretrained model (starting from the input layer) whose weights are locked and will not update during training. *(Default: `2`)*
 
->:bulb: After training on a large database, early layers in a CNN have learned to capture features universal to all images (such as edges) and thus do not need to be finetuned for another domain. The rule of thumb is that the more data you are using for finetuning, the more layers you should unlock. However, in our experiments we find that locking just the first convolutional layer works well, even when finetuning with just 50 samples. 
-
-## **rotate**. 
-*boolean*. Either `True` of `False`. When `True`, image volumes are rotated randomly during training as a form of image augmentation. *(Default: `True`)*
-
->:bulb: We leave this set to `True` for all of our analyses, including training over Rat 7M.
+>:bulb: After training on a large database, early layers in a CNN have learned to capture features universal to all images (such as edges) and thus do not need to be fine-tuned for another domain. The rule of thumb is that the more data you are using for fine-tuning, the more layers you should unlock. However, in our experiments we find that locking just the first convolutional layer works well, even when fine-tuning with just 50 samples. 
 
 ## **channel_combo**. 
 *string*. Either `None` or `random`. If `random`, camera order is shuffled as batches are generated. *(Default: `None`)*
 
->:bulb: When the first layers of the CNN are locked during finetuning, this parameter has no practical effect. However, if training from scratch (`train_mode: new`), consider `channel_combo: random` to make the network robust to different view configurations.
+>:bulb: When the first layers of the CNN are locked during fine-tuning, this parameter has no practical effect. However, if training from scratch (`train_mode: new`), consider `channel_combo: random` to make the network robust to different view configurations.
 ***
 
-## *new_last_kernel_size**.
+## **rotate**. 
+*boolean*. Either `True` of `False`. When `True`, image volumes are rotated randomly, in 90 degree increments around the vertical axis, during training as a form of image augmentation. *(Default: `True`)*
 
+>:bulb: We leave this set to `True` for all of our analyses, including training over Rat 7M.
+
+## **augment_continuous_rotation**.
+*boolean*. Either `True` of `False`. When `True`, image volumes are rotated randomly, in continuous angular units, during training as a form of image augmentation. *(Default: `False`)*
+
+>:bulb: Thus far, we have set this to `False` for all of our analyses, although groups implementing volumetric human pose have used this type of augmentation.
+
+## **augment_rotation_val**.
+*float*. Sets the range of continuous rotations used, in degrees. *(Default: `5`)*.
+
+## **augment_hue**.
+*boolean*. Either `True` of `False`. When `True`, image volume hue is randomly scaled during training as a form of image augmentation. *(Default: `False`)*
+
+>:bulb: Thus far, we have set this to `False` for all of our analyses, although hue augmentation is common in many image analysis tasks.
+
+## **augment_hue_val**.
+*float*. Sets the range of hue scaling used, as a fraction of the full hue range. *(Default: `0.05`)*.
+
+## **augment_brightness**.
+*boolean*. Either `True` of `False`. When `True`, image volume brightness is randomly scaled during training as a form of image augmentation. *(Default: `False`)*
+
+>:bulb: Thus far, we have set this to `False` for all of our analyses, although brightness augmentation is common in many image analysis tasks.
+
+## **augment_bright_val**.
+*float*. Sets the range of brightness scaling used, as a fraction of the full image brightness range. *(Default: `0.05`)*.
 
 Prediction Parameters
 ---
