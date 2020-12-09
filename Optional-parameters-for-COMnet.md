@@ -42,8 +42,14 @@ The COMnet has other, optional parameters that can be put in the COMnet base con
 *boolean*. Set to `True` if using monochrome videos and a monochrome version of the COMnet architecture.
 
 ## **dsmode**.
+*string*. Either `nn` or `dsm`. Sets the method used to downsample images, which reduced the computational load on the network, improving training and prediction times. `nn` is nearest neighbor, `dsm` is downsampling with a local mean. *(Default: `nn`)*
 
-## **downfac**. 
+>:bulb: `nn` loses more information, but is much faster. 
+
+## **downfac**.
+*int*. The factor by which images will be downsampled before being passed to the network. For instance, `4` will reduce a 1000x1000 image to 250x250. *(Default: 4)*
+
+>:bulb: more downsampling dramatically increases prediction speed but throws away more spatial information.
 
 Training Parameters
 ---
