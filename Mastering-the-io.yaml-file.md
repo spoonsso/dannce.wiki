@@ -16,7 +16,7 @@ At a minimum, the `io.yaml` must contain the following:
 
 **`dannce_predict_dir`**. The path to the directory where detailed DANNCE predictions will be stored, after running `dannce-predict`. If this directory does not exist, it will be created. 
 
-If you use relative paths for the above directories, which we recommend, the paths must be relative to the location from which you call DANNCE or COM functions. This location should in most cases be the root directory of a session.
+If you use relative paths for the above directories, which we recommend, the paths must be relative to the location from which you call DANNCE or COM programs (`com-train`,`com-predict`,`dannce-train`,`dannce-predict`). This location should in most cases be the root directory of a session.
 
 **`exp`** defines the start of a block of parameters that tell dannce-train and com-train where to find the labels required for training. The block must, at a minimum, include:
 
