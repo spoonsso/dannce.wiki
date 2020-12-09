@@ -52,7 +52,7 @@ DANNCE has other, optional parameters that can be put in the DANNCE base config 
 
 >:bulb: DANNCE requires network inputs with the same number of cameras as were used to train the network. Thus, if you are using fewer than 6 cameras and are fine-tuning a 6-camera version of DANNCE, the default behavior of `dannce-train` and `dannce-predict` is to duplicate the cameras in `*dannce.mat` to meet this requirement. If you don't want your cameras duplicated, for instance if you are fine-tuning a DANNCE network initially trained with fewer cameras, then this parameter must be set to the number of cameras you are using.
 
-## *new_last_kernel_size**.
+## **new_last_kernel_size**.
 *list*. The kernel size in the last convolutional layer, which is re-initialized during fine-tuning. *(Default: `[3, 3, 3]`)*
 
 >:bulb: This is a tunable hyperparameter. We leave this at `[3, 3, 3]` for most analyses, although we also know that `[1, 1, 1]` works.
