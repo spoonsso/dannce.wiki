@@ -1,5 +1,18 @@
 DANNCE training and predictions produces several different output files, which are explained in more detail here.
 
+**`dannce-train`.** Produces outputs in the `dannce_train_dir` indicated in your `io.yaml` file (Default: `./DANNCE/train_results`.
+
+* **logs** (*directory*). Directory of tensorboard log files. To visualize your loss curves, launch `tensorboard --logdir=./logs/` from the terminal when inside `./DANNCE/train_results`
+* **fullmodel_weights** (*directory*). Directory containing a full model file at the end of training (i.e. architecture + weights + optimizer state).
+* **copy_params.mat**. File containing the values of all configuration parameters.
+* **training.csv**. File containing the loss and metric values for each epoch.
+* **train_samples.pickle**. File containing references to the training samples used.
+* **val_samples.pickle**. File containing references to the validation samples used. If this file is referenced in the `load_valid` argument in a subsequent training session, `dannce-train` will use these validation samples for validation. Alternatively, the `data_split_seed` can be specified as a configuration option to ensure validation reproducibility.
+* **weights.{epoch}-{loss}.hdf5**. Full model file for the indicated epoch. Only the best epoch, according to validation loss, will be saved here.
+* **checkpoint_predictions_e{epoch}.mat**. File containing DANNCE predictions over your validation dataset, at the indicated epoch. These files are saved every time the network reaches a lower validation loss value.
+* **weights.checkpoint.epoch{epoch}.val_loss{val_loss}**. Full model file saved every 250th epoch.
+
+
 **`com-train`.** Produces outputs in the `com_train_dir` indicated in your `io.yaml` file (Default: `./COM/train_results`.
 
 * **logs** (*directory*). Directory of tensorboard log files. To visualize your loss curves, launch `tensorboard --logdir=./logs/` from the terminal when inside `./COM/train_results`.
@@ -8,7 +21,7 @@ DANNCE training and predictions produces several different output files, which a
 * **training.csv**. File containing the loss and metric values for each epoch.
 * **train_samples.pickle**. File containing references to the training samples used.
 * **val_samples.pickle**. File containing references to the validation samples used. If this file is referenced in the `load_valid` argument in a subsequent training session, `com-train` will use these validation samples for validation. Alternatively, the `data_split_seed` can be specified as a configuration option to ensure validation reproducibility.
-* **weights.{epoch}-{loss}.hdf5**. Network weights for the indicated epochs.
+* **weights.{epoch}-{loss}.hdf5**. Network weights for the indicated epoch.
 
 
 **`com-predict`.** Produces outputs in the `com_predict_dir` indicated in your `io.yaml` file (Default: `./COM/predict_results`.
