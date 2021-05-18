@@ -18,8 +18,10 @@ DANNCE training and predictions produces several different output files, which a
 * **save_data_AVG.mat**. Checkpoint predictions, saved every 1000th batch. Can be deleted if prediction finished successfully.
 * **save_data_AVG{start_batch}.mat**. If prediction finished successfully, the final set of predictions will be in this files. The number corresponds to the starting batch used for prediction. This is useful for parallelizing prediction over multiple GPUs, in which different `start_batch` values can be used to allocate different stretches of video across each GPU. The file **contains the following variables:**
   * **pred**. *n_frames x 3 x n_landmarks*. DANNCE predictions.
-
-
+  * **data**. *n_frames x 3 x n_landmarks*. Ground truth labels. This is only used when working with large motion capture datasets.
+  * **p_max**. *n_frames x n_landmarks*. Peak output map confidence for each landmark in each frame.
+  * **sampleID**. *1 x n_frames*. Global sample identifier for each frame.
+  * **metadata**. Struct of all configuration parameter values used for prediction.  
 
 **`com-train`.** Produces outputs in the `com_train_dir` indicated in your `io.yaml` file (Default: `./COM/train_results`.
 
