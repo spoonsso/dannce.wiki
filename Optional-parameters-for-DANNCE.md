@@ -119,7 +119,7 @@ Training Parameters
 *float*. Sets the range of brightness scaling used, as a fraction of the full image brightness range. *(Default: `0.05`)*.
 
 ## **data_split_seed**.
-*int*. Sets the seed for the random number generator used to split data into training and testing partitions *(Default: 'None')*.
+*int*. Sets the seed for the random number generator used to split data into training and testing partitions *(Default: `None`)*.
 
 Prediction Parameters
 ---
