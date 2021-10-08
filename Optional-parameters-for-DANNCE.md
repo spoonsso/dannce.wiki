@@ -24,6 +24,7 @@ DANNCE has other, optional parameters that can be put in the DANNCE base config 
   * [augment_hue_val](#augment_hue_val)
   * [augment_brightness](#augment_brightness)
   * [augment_bright_val](#augment_bright_val)
+  * [data_split_seed](#data_split_seed)
 
 * Prediction parameters
   * [start_sample](#start_sample)
@@ -116,6 +117,9 @@ Training Parameters
 
 ## **augment_bright_val**.
 *float*. Sets the range of brightness scaling used, as a fraction of the full image brightness range. *(Default: `0.05`)*.
+
+## **data_split_seed**.
+*int*. Sets the seed for the random number generator used to split data into training and testing partitions *(Default: 'None')*.
 
 Prediction Parameters
 ---
