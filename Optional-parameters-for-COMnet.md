@@ -26,6 +26,7 @@ The COMnet has other, optional parameters that can be put in the COMnet base con
   * [augment_zoom_val](#augment_zoom_val)
   * [augment_shift](#augment_shift)
   * [augment_shift_val](#augment_shift_val)
+  * [data_split_seed](#data_split_seed)
 
 * Prediction parameters
   * [start_sample](#start_sample)
@@ -122,6 +123,9 @@ Training Parameters
 
 ## **augment_shift_val**.
 *float*. Sets the range of shifts used, as a fraction of the total image size. *(Default: `5`)*.
+
+## **data_split_seed**.
+*int*. Sets the seed for the random number generator used to split data into training and testing partitions. Useful for comparing validation across separate training conditions. *(Default: `None`)*.
 
 Prediction Parameters
 ---
