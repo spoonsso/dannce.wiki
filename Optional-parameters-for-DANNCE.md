@@ -25,6 +25,7 @@ DANNCE has other, optional parameters that can be put in the DANNCE base config 
   * [augment_brightness](#augment_brightness)
   * [augment_bright_val](#augment_bright_val)
   * [data_split_seed](#data_split_seed)
+  * [valid_exp](#valid_exp)
 
 * Prediction parameters
   * [start_sample](#start_sample)
@@ -120,6 +121,9 @@ Training Parameters
 
 ## **data_split_seed**.
 *int*. Sets the seed for the random number generator used to split data into training and testing partitions. Useful for comparing validation across separate training conditions. *(Default: `None`)*.
+
+## **valid_exp**.
+*list[int]*. List of indices indicating which samples to be reserved entirely for validation within the `exp` parameter inside the `io.yaml` file. *(Default: `None`)*.
 
 Prediction Parameters
 ---
