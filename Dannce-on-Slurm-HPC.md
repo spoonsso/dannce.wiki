@@ -21,6 +21,11 @@ inference: '--job-name=inference -p olveczky,shared --mem=30000 -t 3-00:00 -N 1 
 setup: "module load Anaconda3/2020.11; source activate dannce;"
 ```
 
+You slurm configuration file should be included as a key value pain in your COM and dannce configuration files as follows:
+```
+slurm_config: /path/to/slurm_configuration.yaml
+```
+
 # Command line slurm interface
 
 There are several command line functions that facilitate deployment on a slurm hpc. They all accept the path to model configuration files as inputs, denoted here by `$com_config` and `$dannce_config`. For each command, the list of command line arguments is available through the `--help` argument. 
